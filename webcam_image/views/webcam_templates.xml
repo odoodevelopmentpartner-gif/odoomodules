@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="open_webcam" name="Webcam Capture">
+        <t t-out="'&lt;!DOCTYPE html&gt;'"/>
+        <html lang="en">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title>Capture Image</title>
+                <style>
+                    body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; color: #222; }
+                    .wrap { max-width: 920px; margin: 0 auto; padding: 32px 16px; }
+                    h2 { text-align: center; margin: 0 0 4px; }
+                    .sub { text-align: center; color: #666; margin: 0 0 24px; }
+                    .row { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+                    .col { flex: 1 1 340px; max-width: 420px; text-align: center; }
+                    .box { aspect-ratio: 1/1; background: #000; border: 3px solid #333; border-radius: 12px; overflow: hidden; }
+                    .box video, .box canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+                    .btn { display: inline-block; margin-top: 14px; padding: 9px 28px; border: 1px solid transparent; border-radius: 6px; font-size: 15px; cursor: pointer; text-decoration: none; }
+                    .btn-primary { background: #714b67; color: #fff; }
+                    .btn-success { background: #198754; color: #fff; }
+                    .btn-light { background: #fff; border-color: #bbb; color: #333; }
+                    .btn[disabled] { opacity: .45; cursor: not-allowed; }
+                    #error { display: none; margin: 0 auto 16px; max-width: 600px; padding: 10px 14px; background: #fde8e8; color: #9b1c1c; border-radius: 6px; text-align: center; }
+                    .cancel { text-align: center; margin-top: 28px; }
+                </style>
+            </head>
+            <body>
+                <div class="wrap">
+                    <h2>Capture Image</h2>
+                    <p class="sub"><t t-out="record_name"/></p>
+                    <div id="error"></div>
+                    <div class="row">
+                        <div class="col">
+                            <div class="box"><video id="video" autoplay="autoplay" playsinline="playsinline" muted="muted"></video></div>
+                            <button type="button" id="snap" class="btn btn-primary" disabled="disabled">Take Photo</button>
+                        </div>
+                        <div class="col">
+                            <div class="box"><canvas id="canvas"></canvas></div>
+                            <form id="save_form" method="post"
+                                  t-attf-action="/webcam/#{model}/#{record_id}/updateimage">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="image_data" id="image_data"/>
+                                <button type="button" id="retake" class="btn btn-light" disabled="disabled">Retake</button>
+                                <button type="submit" id="save" class="btn btn-success" disabled="disabled">Save Image</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="cancel">
+                        <a t-att-href="back_url" class="btn btn-light">Cancel</a>
+                    </div>
+                </div>
+                <script src="/webcam_image/static/src/js/webcam.js"></script>
+            </body>
+        </html>
+    </template>
+</odoo>

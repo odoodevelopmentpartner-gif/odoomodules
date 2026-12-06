@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_webcam" model="ir.ui.view">
+        <field name="name">res.partner.form.webcam</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- 1. empty wrapper placed right before the photo -->
+            <xpath expr="//sheet/div[hasclass('flex-md-row')]/field[@name='image_1920']" position="before">
+                <div name="webcam_avatar" class="d-flex flex-column align-items-stretch gap-2" style="min-width: 130px;"/>
+            </xpath>
+            <!-- 2. move the photo field(s) into the wrapper -->
+            <xpath expr="//div[@name='webcam_avatar']" position="inside">
+                <xpath expr="//sheet/div[hasclass('flex-md-row')]/field[@name='image_1920'][not(ancestor::div[@name='webcam_avatar'])]" position="move"/>
+            </xpath>
+            <!-- 3. capture button under the photo -->
+            <xpath expr="//div[@name='webcam_avatar']" position="inside">
+                <button name="action_open_webcam" type="object"
+                        class="btn btn-primary btn-sm w-100"
+                        invisible="not id"
+                        title="Capture image from webcam">
+                    <i class="fa fa-camera me-1" role="img" aria-label="Camera"/>Capture Image
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

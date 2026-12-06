@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_webcam" model="ir.ui.view">
+        <field name="name">hr.employee.form.webcam</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='image_1920']" position="after">
+                <div class="d-flex justify-content-center mt-1">
+                    <button name="action_open_webcam" type="object" class="btn btn-primary btn-sm" invisible="not id" title="Capture image from webcam">
+                        <i class="fa fa-camera me-1" role="img" aria-label="Camera"/>Capture Image
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
