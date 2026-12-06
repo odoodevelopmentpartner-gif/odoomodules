@@ -1,0 +1,27 @@
+.rt-stock-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 2;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #fff;
+    &.rt-stock-ok { background: #28a745; }
+    &.rt-stock-low { background: #f0ad4e; color: #212529; }
+    &.rt-stock-out { background: #dc3545; }
+}
+.rt-stock-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.rt-stock-hidden {
+    display: none !important;
+}

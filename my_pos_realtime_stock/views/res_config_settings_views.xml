@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_pos_rt_stock" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.pos.realtime.stock</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='point_of_sale']" position="inside">
+
+                <block title="Real-Time Stock - Display" id="pos_rt_display_block">
+                    <setting id="pos_rt_show_stock" string="Show Stock on Product Card"
+                             help="Display a live stock badge (In stock / Low / Out of stock) on every POS product card.">
+                        <field name="pos_show_stock"/>
+                        <div class="content-group mt16" invisible="not pos_show_stock">
+                            <div class="row mt8">
+                                <label for="pos_stock_metric" string="Quantity Type" class="col-lg-4 o_light_label"/>
+                                <field name="pos_stock_metric" class="col-lg-6"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="pos_low_stock_threshold" string="Low Stock Threshold" class="col-lg-4 o_light_label"/>
+                                <field name="pos_low_stock_threshold" class="col-lg-6"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="pos_rt_deduct_cart" string="Deduct Quantity in Current Order"
+                             help="The badge shows the remaining stock after the quantity already added to the current order.">
+                        <field name="pos_deduct_cart_qty"/>
+                    </setting>
+                    <setting id="pos_rt_breakdown" string="Warehouse / Location Breakdown"
+                             help="Hover the stock badge to see the quantity of each warehouse / location.">
+                        <field name="pos_show_stock_breakdown"/>
+                    </setting>
+                </block>
+
+                <block title="Real-Time Stock - Out-of-Stock Control" id="pos_rt_control_block">
+                    <setting id="pos_rt_block_out_of_stock" string="Block Out-of-Stock Products"
+                             help="Products without enough stock cannot be added to the order line (click, barcode, quantity change).">
+                        <field name="pos_block_out_of_stock"/>
+                    </setting>
+                    <setting id="pos_rt_recheck" string="Re-check Stock on Validation"
+                             help="Refresh stock and stop the payment validation if a line is over the available stock."
+                             invisible="not pos_block_out_of_stock">
+                        <field name="pos_recheck_on_validate"/>
+                    </setting>
+                    <setting id="pos_rt_hide_out_of_stock" string="Hide Out-of-Stock Products"
+                             help="Remove products with zero stock from the POS product grid.">
+                        <field name="pos_hide_out_of_stock"/>
+                    </setting>
+                </block>
+
+                <block title="Real-Time Stock - Stock Source" id="pos_rt_source_block">
+                    <setting id="pos_rt_stock_source" string="Warehouse / Location"
+                             help="Choose which warehouses and locations are counted in the POS stock.">
+                        <div class="content-group mt16">
+                            <div class="row mt8">
+                                <label for="pos_stock_location_mode" string="Stock Source" class="col-lg-4 o_light_label"/>
+                                <field name="pos_stock_location_mode" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt8" invisible="pos_stock_location_mode != 'warehouses'">
+                                <label for="pos_stock_warehouse_ids" string="Warehouses" class="col-lg-4 o_light_label"/>
+                                <field name="pos_stock_warehouse_ids" widget="many2many_tags"
+                                       options="{'no_create': True}" class="col-lg-8"/>
+                            </div>
+                            <div class="row mt8" invisible="pos_stock_location_mode != 'locations'">
+                                <label for="pos_stock_location_ids" string="Locations" class="col-lg-4 o_light_label"/>
+                                <field name="pos_stock_location_ids" widget="many2many_tags"
+                                       options="{'no_create': True}" class="col-lg-8"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="pos_rt_refresh" string="Auto Refresh Interval"
+                             help="Seconds between automatic stock refreshes (0 = off). Stock also refreshes after each order.">
+                        <div class="content-group mt16">
+                            <div class="row mt8">
+                                <label for="pos_stock_refresh_interval" string="Seconds" class="col-lg-4 o_light_label"/>
+                                <field name="pos_stock_refresh_interval" class="col-lg-4"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="pos_rt_unclosed" string="Deduct Paid Orders of Open Sessions"
+                             help="Only needed when stock is updated at session closing: paid orders are subtracted so the stock stays real-time.">
+                        <field name="pos_count_unclosed_orders"/>
+                    </setting>
+                </block>
+
+            </xpath>
+        </field>
+    </record>
+</odoo>
