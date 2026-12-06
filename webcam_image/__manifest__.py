@@ -25,7 +25,7 @@ Note: browsers only allow camera access on HTTPS (or localhost).
         'views/hr_employee_views.xml',
         'views/webcam_templates.xml',
     ],
-    'images': ['static/description/banner.png'],
+    'images': ['static/description/banner.gif'],
     'installable': True,
     'application': False,
 }
