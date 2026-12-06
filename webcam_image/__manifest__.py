@@ -18,8 +18,6 @@ Note: browsers only allow camera access on HTTPS (or localhost).
     'author': 'Mayank',
     'support': 'odoodevelopmentpartner@gmail.com',
     'license': 'OPL-1',
-    'price': 3.5,
-    'currency': 'USD',
     'depends': ['base', 'web', 'hr'],
     'data': [
         'views/res_partner_views.xml',
