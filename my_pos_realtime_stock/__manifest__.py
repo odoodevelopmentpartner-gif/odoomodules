@@ -28,6 +28,9 @@ POS Real-Time Stock & Out-of-Stock Control
             'my_pos_realtime_stock/static/src/**/*',
         ],
     },
+    'images': [
+        'static/description/banner.gif',
+    ],
     'installable': True,
     'application': False,
     'license': 'LGPL-3',
