@@ -1,0 +1,28 @@
+<odoo>
+<record id="view_config_settings_id_card" model="ir.ui.view">
+    <field name="name">res.config.settings.id.card</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="hr.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+        <block name="employees_setting_container" position="after">
+            <block title="Employee ID Card" name="id_card_setting_container">
+                <setting string="Default design" company_dependent="1" help="Used when an employee has no design of their own">
+                    <field name="id_card_template_id" required="id_card_force_design"/>
+                </setting>
+                <setting string="One design for all cards" company_dependent="1" help="Every card uses the default design, even if an employee has their own">
+                    <field name="id_card_force_design"/>
+                </setting>
+                <setting string="Validity in years" company_dependent="1" help="0 means the card does not expire">
+                    <field name="id_card_validity_years"/>
+                </setting>
+                <setting string="Block expired cards" company_dependent="1" help="The kiosk refuses expired cards">
+                    <field name="id_card_block_expired"/>
+                </setting>
+                <setting string="Repeat scan delay (seconds)" company_dependent="1" help="A second scan within this time is ignored">
+                    <field name="id_card_scan_delay"/>
+                </setting>
+            </block>
+        </block>
+    </field>
+</record>
+</odoo>

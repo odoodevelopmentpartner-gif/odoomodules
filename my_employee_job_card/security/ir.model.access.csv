@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_template_user,id.card.template officer,model_id_card_template,hr.group_hr_user,1,0,0,0
+access_template_manager,id.card.template manager,model_id_card_template,hr.group_hr_manager,1,1,1,1
+access_scan_user,id.card.scan officer,model_id_card_scan,hr.group_hr_user,1,0,0,0
+access_scan_manager,id.card.scan manager,model_id_card_scan,hr.group_hr_manager,1,0,0,1
+access_print_user,id.card.print officer,model_id_card_print,hr.group_hr_user,1,1,1,1
+access_field_user,id.card.template.field officer,model_id_card_template_field,hr.group_hr_user,1,0,0,0
+access_field_manager,id.card.template.field manager,model_id_card_template_field,hr.group_hr_manager,1,1,1,1

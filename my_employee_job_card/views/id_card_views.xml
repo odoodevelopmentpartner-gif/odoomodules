@@ -1,0 +1,117 @@
+<odoo>
+<record id="view_id_card_template_form" model="ir.ui.view">
+    <field name="name">id.card.template.form</field>
+    <field name="model">id.card.template</field>
+    <field name="arch" type="xml">
+        <form>
+            <header><button name="action_open_studio" type="object" string="Open Card Studio" class="btn-primary" groups="hr.group_hr_manager"/></header>
+            <sheet>
+                <div class="oe_title"><h1><field name="name" placeholder="Design name"/></h1></div>
+                <group>
+                    <group string="Layout">
+                        <field name="orientation"/>
+                        <field name="style"/>
+                        <field name="photo_shape"/>
+                        <field name="code_type"/>
+                        <field name="font_family"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <group string="Colours and Images">
+                        <field name="primary_color" widget="color"/>
+                        <field name="accent_color" widget="color"/>
+                        <field name="third_color" widget="color"/>
+                        <field name="text_color" widget="color"/>
+                        <field name="background_color" widget="color"/>
+                        <field name="background_image" widget="image"/>
+                        <field name="signature_image" widget="image"/>
+                    </group>
+                    <group string="Show on Card">
+                        <field name="show_job"/><field name="show_department"/><field name="show_card_number"/>
+                        <field name="show_phone"/><field name="show_email"/><field name="show_blood_group"/>
+                        <field name="show_validity"/>
+                    </group>
+                    <group string="Back Side">
+                        <field name="print_back"/>
+                        <field name="back_text" invisible="not print_back"/>
+                        <field name="active" widget="boolean_toggle"/>
+                    </group>
+                </group>
+                <separator string="Extra Fields"/>
+                <field name="extra_field_ids" nolabel="1">
+                    <list editable="bottom">
+                        <field name="sequence" widget="handle"/>
+                        <field name="field_name"/>
+                        <field name="label" placeholder="Short label"/>
+                    </list>
+                </field>
+                <separator string="Live Preview"/>
+                <field name="preview_html" nolabel="1" readonly="1"/>
+            </sheet>
+        </form>
+    </field>
+</record>
+<record id="view_id_card_template_list" model="ir.ui.view">
+    <field name="name">id.card.template.list</field>
+    <field name="model">id.card.template</field>
+    <field name="arch" type="xml">
+        <list><field name="sequence" widget="handle"/><field name="name"/><field name="orientation"/><field name="style"/><field name="code_type"/></list>
+    </field>
+</record>
+<record id="view_id_card_template_kanban" model="ir.ui.view">
+    <field name="name">id.card.template.kanban</field>
+    <field name="model">id.card.template</field>
+    <field name="arch" type="xml">
+        <kanban>
+            <templates>
+                <t t-name="card">
+                    <field name="name" class="fw-bold mb-2"/>
+                    <field name="preview_html" class="overflow-auto" style="max-height: 340px;"/>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+<record id="action_id_card_template" model="ir.actions.act_window">
+    <field name="name">ID Card Designs</field>
+    <field name="res_model">id.card.template</field>
+    <field name="view_mode">kanban,list,form</field>
+</record>
+
+<record id="view_id_card_scan_list" model="ir.ui.view">
+    <field name="name">id.card.scan.list</field>
+    <field name="model">id.card.scan</field>
+    <field name="arch" type="xml">
+        <list create="0" edit="0" decoration-success="result == 'in'" decoration-danger="result in ('expired', 'unknown', 'error')">
+            <field name="scan_time"/><field name="employee_id"/><field name="department_id"/><field name="code"/><field name="result"/>
+        </list>
+    </field>
+</record>
+<record id="view_id_card_scan_pivot" model="ir.ui.view">
+    <field name="name">id.card.scan.pivot</field>
+    <field name="model">id.card.scan</field>
+    <field name="arch" type="xml">
+        <pivot><field name="department_id" type="row"/><field name="result" type="col"/></pivot>
+    </field>
+</record>
+<record id="view_id_card_scan_search" model="ir.ui.view">
+    <field name="name">id.card.scan.search</field>
+    <field name="model">id.card.scan</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="employee_id"/><field name="department_id"/>
+            <filter name="today" string="Today" domain="[('scan_time', '&gt;=', 'today')]"/>
+            <filter name="problems" string="Problems" domain="[('result', 'in', ['expired', 'unknown', 'error'])]"/>
+            <group>
+                <filter name="by_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                <filter name="by_result" string="Result" context="{'group_by': 'result'}"/>
+                <filter name="by_day" string="Day" context="{'group_by': 'scan_time:day'}"/>
+            </group>
+        </search>
+    </field>
+</record>
+<record id="action_id_card_scan" model="ir.actions.act_window">
+    <field name="name">Scan Log</field>
+    <field name="res_model">id.card.scan</field>
+    <field name="view_mode">list,pivot</field>
+</record>
+</odoo>

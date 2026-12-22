@@ -1,0 +1,75 @@
+<odoo>
+<record id="view_employee_form_id_card" model="ir.ui.view">
+    <field name="name">hr.employee.form.id.card</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="arch" type="xml">
+        <page name="hr_settings" position="before">
+            <page name="id_card" string="ID Card" groups="hr.group_hr_user">
+                <group>
+                    <group>
+                        <field name="id_card_number"/>
+                        <field name="id_card_nfc_uid"/>
+                        <field name="id_card_template_id" placeholder="Company default"/>
+                        <field name="id_card_blood_group"/>
+                    </group>
+                    <group>
+                        <field name="id_card_issue_date"/>
+                        <field name="id_card_expiry_date"/>
+                        <field name="id_card_state"/>
+                    </group>
+                </group>
+                <button name="action_issue_id_card" type="object" string="Issue / Renew Card" class="btn-secondary me-2"/>
+                <button name="action_open_id_card_wizard" type="object" string="Print Card" class="btn-primary"/>
+            </page>
+        </page>
+    </field>
+</record>
+
+<record id="view_id_card_employee_list" model="ir.ui.view">
+    <field name="name">hr.employee.id.card.list</field>
+    <field name="model">hr.employee</field>
+    <field name="priority">99</field>
+    <field name="arch" type="xml">
+        <list create="0">
+            <header>
+                <button name="action_issue_id_card" type="object" string="Issue / Renew"/>
+                <button name="action_open_id_card_wizard" type="object" string="Print ID Cards"/>
+            </header>
+            <field name="name"/><field name="department_id"/><field name="id_card_number"/>
+            <field name="id_card_template_id"/><field name="id_card_issue_date"/><field name="id_card_expiry_date"/>
+            <field name="id_card_state" widget="badge" decoration-success="id_card_state == 'valid'"
+                   decoration-warning="id_card_state == 'expiring'" decoration-danger="id_card_state == 'expired'"/>
+        </list>
+    </field>
+</record>
+<record id="view_id_card_employee_search" model="ir.ui.view">
+    <field name="name">hr.employee.id.card.search</field>
+    <field name="model">hr.employee</field>
+    <field name="priority">99</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="name"/><field name="department_id"/><field name="id_card_number"/>
+            <filter name="not_issued" string="Not Issued" domain="[('id_card_issue_date', '=', False)]"/>
+            <filter name="expired" string="Expired" domain="[('id_card_expiry_date', '&lt;', 'today')]"/>
+            <group><filter name="by_department" string="Department" context="{'group_by': 'department_id'}"/></group>
+        </search>
+    </field>
+</record>
+<record id="action_id_card_employees" model="ir.actions.act_window">
+    <field name="name">Employee ID Cards</field>
+    <field name="res_model">hr.employee</field>
+    <field name="view_mode">list,form</field>
+    <field name="view_ids" eval="[(5, 0, 0),
+        (0, 0, {'view_mode': 'list', 'view_id': ref('view_id_card_employee_list')}),
+        (0, 0, {'view_mode': 'form', 'view_id': ref('hr.view_employee_form')})]"/>
+    <field name="search_view_id" ref="view_id_card_employee_search"/>
+</record>
+<record id="action_kiosk_open" model="ir.actions.server">
+    <field name="name">Open Scanner Kiosk</field>
+    <field name="model_id" ref="hr.model_hr_employee"/>
+    <field name="group_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+    <field name="state">code</field>
+    <field name="code">action = {'type': 'ir.actions.act_url', 'target': 'new', 'url': '/id_card/kiosk/%s' % env.company.sudo().attendance_kiosk_key}</field>
+</record>
+</odoo>

@@ -1,0 +1,8 @@
+<odoo>
+<menuitem id="menu_id_card_root" name="ID CARD" parent="hr.hr_menu_hr_reports" sequence="50" groups="hr.group_hr_user"/>
+<menuitem id="menu_id_card_print" name="Print Cards and Reports" parent="menu_id_card_root" action="action_id_card_print" sequence="1"/>
+<menuitem id="menu_id_card_employees" name="Employee Cards" parent="menu_id_card_root" action="action_id_card_employees" sequence="2"/>
+<menuitem id="menu_id_card_scan" name="Scan Log" parent="menu_id_card_root" action="action_id_card_scan" sequence="3"/>
+<menuitem id="menu_id_card_kiosk" name="Scanner Kiosk" parent="menu_id_card_root" action="action_kiosk_open" sequence="4"/>
+<menuitem id="menu_id_card_design" name="ID Card Designs" parent="hr.menu_human_resources_configuration" action="action_id_card_template" sequence="60" groups="hr.group_hr_manager"/>
+</odoo>

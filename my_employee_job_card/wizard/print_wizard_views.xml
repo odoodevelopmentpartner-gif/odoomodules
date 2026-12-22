@@ -1,0 +1,41 @@
+<odoo>
+<record id="view_id_card_print" model="ir.ui.view">
+    <field name="name">id.card.print.form</field>
+    <field name="model">id.card.print</field>
+    <field name="arch" type="xml">
+        <form string="ID Card">
+            <group>
+                <field name="report_type" widget="radio" options="{'horizontal': true}"/>
+                <field name="employee_ids" widget="many2many_tags" placeholder="All employees"/>
+                <field name="department_ids" widget="many2many_tags" placeholder="All departments"/>
+                <field name="template_id" invisible="report_type != 'cards'"/>
+                <field name="layout" invisible="report_type != 'cards'"/>
+                <field name="back" invisible="report_type != 'cards'"/>
+                <field name="date_from" invisible="report_type != 'scans'"/>
+                <field name="date_to" invisible="report_type != 'scans'"/>
+            </group>
+            <footer>
+                <button name="action_print" type="object" string="Print" class="btn-primary"/>
+                <button special="cancel" string="Close"/>
+            </footer>
+        </form>
+    </field>
+</record>
+<record id="action_id_card_print" model="ir.actions.act_window">
+    <field name="name">Print ID Cards and Reports</field>
+    <field name="res_model">id.card.print</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+</record>
+<record id="action_print_card_menu" model="ir.actions.server">
+    <field name="name">Print Card</field>
+    <field name="model_id" ref="hr.model_hr_employee"/>
+    <field name="binding_model_id" ref="hr.model_hr_employee"/>
+    <field name="binding_type">report</field>
+    <field name="binding_view_types">list,form</field>
+    <field name="group_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+    <field name="state">code</field>
+    <field name="code">if records:
+    action = records.action_open_id_card_wizard()</field>
+</record>
+</odoo>

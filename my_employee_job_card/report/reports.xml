@@ -1,0 +1,21 @@
+<odoo>
+<record id="paper_sheet" model="report.paperformat"><field name="name">ID Cards on A4</field><field name="format">A4</field>
+<field name="orientation">Portrait</field><field name="dpi">96</field><field name="disable_shrinking" eval="True"/><field name="header_spacing">0</field>
+<field name="margin_top">8</field><field name="margin_bottom">8</field><field name="margin_left">8</field><field name="margin_right">8</field></record>
+<record id="paper_land" model="report.paperformat"><field name="name">ID Card Landscape</field><field name="format">custom</field><field name="page_width">86</field><field name="page_height">55</field>
+<field name="orientation">Portrait</field><field name="dpi">96</field><field name="disable_shrinking" eval="True"/><field name="header_spacing">0</field>
+<field name="margin_top">0</field><field name="margin_bottom">0</field><field name="margin_left">0</field><field name="margin_right">0</field></record>
+<record id="paper_port" model="report.paperformat"><field name="name">ID Card Portrait</field><field name="format">custom</field><field name="page_width">55</field><field name="page_height">88</field>
+<field name="orientation">Portrait</field><field name="dpi">96</field><field name="disable_shrinking" eval="True"/><field name="header_spacing">0</field>
+<field name="margin_top">0</field><field name="margin_bottom">0</field><field name="margin_left">0</field><field name="margin_right">0</field></record>
+<record id="action_report_sheet" model="ir.actions.report"><field name="name">ID Cards (A4 Sheet)</field><field name="model">hr.employee</field>
+<field name="report_type">qweb-pdf</field><field name="report_name">my_employee_job_card.report_id_card</field><field name="paperformat_id" ref="paper_sheet"/></record>
+<record id="action_report_land" model="ir.actions.report"><field name="name">ID Card (Landscape)</field><field name="model">hr.employee</field>
+<field name="report_type">qweb-pdf</field><field name="report_name">my_employee_job_card.report_id_card_land</field><field name="paperformat_id" ref="paper_land"/></record>
+<record id="action_report_port" model="ir.actions.report"><field name="name">ID Card (Portrait)</field><field name="model">hr.employee</field>
+<field name="report_type">qweb-pdf</field><field name="report_name">my_employee_job_card.report_id_card_port</field><field name="paperformat_id" ref="paper_port"/></record>
+<record id="action_report_register" model="ir.actions.report"><field name="name">ID Card Register</field><field name="model">hr.employee</field>
+<field name="report_type">qweb-pdf</field><field name="report_name">my_employee_job_card.report_register</field></record>
+<record id="action_report_scans" model="ir.actions.report"><field name="name">ID Card Scan Report</field><field name="model">id.card.scan</field>
+<field name="report_type">qweb-pdf</field><field name="report_name">my_employee_job_card.report_scans</field></record>
+</odoo>
