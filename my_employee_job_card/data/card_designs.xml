@@ -1,0 +1,38 @@
+<odoo noupdate="1">
+<record id="design_classic_landscape" model="id.card.template"><field name="name">Corporate Blue (Row)</field><field name="sequence">1</field>
+<field name="style">classic</field><field name="orientation">landscape</field><field name="primary_color">#14365c</field><field name="accent_color">#e0a100</field>
+<field name="photo_shape">rounded</field><field name="code_type">QR</field></record>
+<record id="design_sidebar_landscape" model="id.card.template"><field name="name">Forest Side Bar (Row)</field><field name="sequence">2</field>
+<field name="style">sidebar</field><field name="orientation">landscape</field><field name="primary_color">#1f5c46</field><field name="accent_color">#c9a227</field>
+<field name="photo_shape">rounded</field><field name="code_type">QR</field></record>
+<record id="design_band_landscape" model="id.card.template"><field name="name">Crimson Band (Row)</field><field name="sequence">3</field>
+<field name="style">band</field><field name="orientation">landscape</field><field name="primary_color">#8e1f2f</field><field name="accent_color">#d9a441</field>
+<field name="photo_shape">square</field><field name="code_type">Code128</field></record>
+<record id="design_split_landscape" model="id.card.template"><field name="name">Teal Split (Row)</field><field name="sequence">4</field>
+<field name="style">split</field><field name="orientation">landscape</field><field name="primary_color">#0f6b73</field><field name="accent_color">#f08a4b</field>
+<field name="photo_shape">circle</field><field name="code_type">QR</field></record>
+<record id="design_minimal_landscape" model="id.card.template"><field name="name">Graphite Minimal (Row)</field><field name="sequence">5</field>
+<field name="style">minimal</field><field name="orientation">landscape</field><field name="primary_color">#343a46</field><field name="accent_color">#4a7bd0</field>
+<field name="photo_shape">square</field><field name="code_type">QR</field></record>
+<record id="design_bold_landscape" model="id.card.template"><field name="name">Royal Full Colour (Row)</field><field name="sequence">6</field>
+<field name="style">bold</field><field name="orientation">landscape</field><field name="primary_color">#3b2a78</field><field name="accent_color">#f2b705</field>
+<field name="photo_shape">circle</field><field name="code_type">QR</field></record>
+<record id="design_classic_portrait" model="id.card.template"><field name="name">Corporate Blue (Column)</field><field name="sequence">7</field>
+<field name="style">classic</field><field name="orientation">portrait</field><field name="primary_color">#14365c</field><field name="accent_color">#e0a100</field>
+<field name="photo_shape">rounded</field><field name="code_type">QR</field></record>
+<record id="design_sidebar_portrait" model="id.card.template"><field name="name">Forest Side Bar (Column)</field><field name="sequence">8</field>
+<field name="style">sidebar</field><field name="orientation">portrait</field><field name="primary_color">#1f5c46</field><field name="accent_color">#c9a227</field>
+<field name="photo_shape">rounded</field><field name="code_type">QR</field></record>
+<record id="design_band_portrait" model="id.card.template"><field name="name">Crimson Band (Column)</field><field name="sequence">9</field>
+<field name="style">band</field><field name="orientation">portrait</field><field name="primary_color">#8e1f2f</field><field name="accent_color">#d9a441</field>
+<field name="photo_shape">square</field><field name="code_type">Code128</field></record>
+<record id="design_split_portrait" model="id.card.template"><field name="name">Teal Split (Column)</field><field name="sequence">10</field>
+<field name="style">split</field><field name="orientation">portrait</field><field name="primary_color">#0f6b73</field><field name="accent_color">#f08a4b</field>
+<field name="photo_shape">circle</field><field name="code_type">QR</field></record>
+<record id="design_minimal_portrait" model="id.card.template"><field name="name">Graphite Minimal (Column)</field><field name="sequence">11</field>
+<field name="style">minimal</field><field name="orientation">portrait</field><field name="primary_color">#343a46</field><field name="accent_color">#4a7bd0</field>
+<field name="photo_shape">square</field><field name="code_type">QR</field></record>
+<record id="design_bold_portrait" model="id.card.template"><field name="name">Royal Full Colour (Column)</field><field name="sequence">12</field>
+<field name="style">bold</field><field name="orientation">portrait</field><field name="primary_color">#3b2a78</field><field name="accent_color">#f2b705</field>
+<field name="photo_shape">circle</field><field name="code_type">QR</field></record>
+</odoo>

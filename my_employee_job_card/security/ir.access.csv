@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_template_user,ID card design: HR officer read,id.card.template,hr.group_hr_user,r,
+access_template_manager,ID card design: HR manager,id.card.template,hr.group_hr_manager,crud,
+rule_template_company,ID card design: company rule,id.card.template,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_scan_user,ID card scan: HR officer read,id.card.scan,hr.group_hr_user,r,
+access_scan_manager,ID card scan: HR manager,id.card.scan,hr.group_hr_manager,rd,
+rule_scan_company,ID card scan: company rule,id.card.scan,,crud,"[('company_id', 'in', company_ids)]"
+access_print_user,ID card print wizard,id.card.print,hr.group_hr_user,crud,
+access_field_user,ID card extra field: HR officer read,id.card.template.field,hr.group_hr_user,r,
+access_field_manager,ID card extra field: HR manager,id.card.template.field,hr.group_hr_manager,crud,

@@ -1,0 +1,185 @@
+<odoo>
+<template id="card_items">
+            <div t-foreach="items" t-as="i" t-att-style="i['style'] + ('opacity:0.2;' if i['hidden'] else '')"
+                 t-att-data-key="studio and i['key']" t-att-data-item="studio and i['data']">
+                <t t-if="i['kind'] == 'photo'">
+                    <img t-att-src="design._photo_uri(image_data_uri(emp.image_512 or emp.avatar_512), {'photo_size': i['size_px']})" t-att-style="i['img']" alt="Photo"/>
+                </t>
+                <img t-elif="i['kind'] == 'code' and code_uri" t-att-src="code_uri" style="display:block;width:100%;height:100%;padding:3px;box-sizing:border-box;" alt="Code"/>
+                <t t-elif="i['kind'] == 'head'">
+                    <img t-if="emp.company_id.logo and not emp.company_id.uses_default_logo" t-att-src="image_data_uri(emp.company_id.logo)" style="max-height:24px;max-width:60px;vertical-align:middle;margin-right:6px;" alt="Logo"/>
+                    <span t-out="i['value']"/>
+                </t>
+                <t t-elif="i['kind'] == 'block'" t-out="i['value']"/>
+                <t t-elif="i['kind'] == 'shape'"/>
+                <t t-elif="i['kind'] == 'sign'">
+                    <div style="height:24px;"><img t-if="design.signature_image" t-att-src="image_data_uri(design.signature_image)" style="max-height:24px;max-width:100%;" alt="Signature"/></div>
+                    <div t-attf-style="border-top:1px solid #{i['color']};" t-out="i['value']"/>
+                </t>
+                <t t-elif="i['kind'] == 'text'">
+                    <span t-if="i['label']" style="font-weight:normal;margin-right:5px;" t-out="i['label']"/>
+                    <span t-out="i['value'] or '—'"/>
+                </t>
+            </div>
+</template>
+
+<template id="card_front">
+    <div class="id-card" t-att-style="layout['card']">
+        <img t-if="design.background_image" t-att-src="image_data_uri(design.background_image)" t-att-style="layout['full']" alt=""/>
+        <t t-else=""><div t-foreach="layout['decor']" t-as="shape" t-att-style="shape"/></t>
+        <t t-if="items">
+            <t t-call="my_employee_job_card.card_items"/>
+        </t>
+        <t t-else="">
+        <div t-att-style="layout['head']">
+            <img t-if="emp.company_id.logo and not emp.company_id.uses_default_logo" t-att-src="image_data_uri(emp.company_id.logo)" alt="Logo"
+                 style="max-height:24px;max-width:60px;vertical-align:middle;margin-right:6px;background:#fff;padding:2px;border-radius:3px;"/>
+            <span t-attf-style="font-size:#{13 if len(emp.company_id.name) &lt;= 24 else 10}px;font-weight:bold;vertical-align:middle;" t-out="emp.company_id.name"/>
+        </div>
+        <t t-set="photo" t-value="image_data_uri(emp.image_512 or emp.avatar_512)"/>
+        <div t-att-style="layout['photo']"><img t-att-src="design._photo_uri(photo, layout)" t-attf-style="display:block;width:#{layout['photo_size'][0]}px;height:#{layout['photo_size'][1]}px;border-radius:#{layout['photo_radius']};" alt="Photo"/></div>
+        <div t-att-style="layout['info']">
+            <div t-attf-style="#{layout['name']}font-size:#{design._name_size(emp.name)}px;" t-out="emp.name"/>
+            <div t-if="design.show_job and emp.job_title" t-att-style="layout['job']" t-out="emp.job_title"/>
+            <t t-set="rows" t-value="design._extra_rows(emp) + [
+                ('Dept', design.show_department and emp.department_id.name),
+                ('ID No', design.show_card_number and emp.id_card_number),
+                ('Phone', design.show_phone and emp.work_phone),
+                ('Email', design.show_email and emp.work_email),
+                ('Blood', design.show_blood_group and emp.id_card_blood_group),
+                ('Valid', design.show_validity and emp.id_card_expiry_date and emp.id_card_expiry_date.strftime('%d-%m-%Y'))]"/>
+            <div t-att-style="layout['rows']">
+                <t t-foreach="rows" t-as="row">
+                    <div t-if="row[1]" t-att-style="layout['row']"><span t-att-style="layout['label']" t-out="row[0]"/><span t-att-style="layout['value']" t-out="row[1]"/></div>
+                </t>
+            </div>
+        </div>
+        <div t-if="code_uri" t-att-style="layout['code']"><img t-att-src="code_uri" t-att-style="layout['code_img']" alt="Code"/></div>
+        </t>
+    </div>
+</template>
+
+<template id="card_back">
+    <div class="id-card" t-att-style="layout['card']">
+        <t t-set="land" t-value="design.orientation == 'landscape'"/>
+        <div t-attf-style="height:10px;background:#{design.primary_color};"/>
+        <t t-if="items"><t t-call="my_employee_job_card.card_items"/></t>
+        <t t-else="">
+        <div t-attf-style="padding:#{8 if land else 22}px 14px 0;text-align:center;font-size:8.5px;line-height:11px;color:#{design.text_color};">
+            <div t-attf-style="max-height:#{33 if land else 66}px;overflow:hidden;margin-bottom:#{5 if land else 14}px;" t-out="design.back_text"/>
+            <div style="font-weight:bold;font-size:10px;" t-out="emp.company_id.name"/>
+            <div t-if="emp.company_id.street" t-out="emp.company_id.street"/>
+            <div t-if="emp.company_id.city"><t t-out="emp.company_id.city"/> <t t-out="emp.company_id.zip or ''"/></div>
+            <div t-if="emp.company_id.phone" t-out="emp.company_id.phone"/>
+            <div t-if="emp.emergency_phone" t-attf-style="margin-top:#{4 if land else 14}px;font-weight:bold;">Emergency: <t t-out="emp.emergency_phone"/></div>
+        </div>
+        <div t-attf-style="position:absolute;left:12px;bottom:12px;font-size:8px;color:#{design.text_color};">
+            <t t-if="emp.id_card_issue_date">Issued: <t t-out="emp.id_card_issue_date.strftime('%d-%m-%Y')"/></t>
+        </div>
+        <div t-attf-style="position:absolute;right:12px;bottom:10px;width:90px;text-align:center;font-size:8px;color:#{design.text_color};">
+            <img t-if="design.signature_image" t-att-src="image_data_uri(design.signature_image)" style="max-height:24px;max-width:90px;" alt="Signature"/>
+            <div t-attf-style="border-top:1px solid #{design.text_color};padding-top:1px;">Authorised signatory</div>
+        </div>
+        </t>
+        <div t-attf-style="position:absolute;left:0;bottom:0;width:100%;height:4px;background:#{design.accent_color};"/>
+    </div>
+</template>
+
+<template id="report_id_card">
+    <t t-call="web.basic_layout">
+        <style t-if="single">
+            html, body, .container, .container-fluid, .article, .page { margin:0 !important; padding:0 !important; }
+            .id-card { border:0 !important; border-radius:0 !important; }
+        </style>
+        <div class="page" style="font-size:0;">
+            <t t-foreach="cards" t-as="card">
+                <div t-attf-style="display:#{'block' if single else 'inline-block'};vertical-align:top;page-break-inside:avoid;#{'' if single else 'margin:8px;'}#{'page-break-after:always;' if single and not card_last else ''}">
+                    <t t-out="card"/>
+                </div>
+            </t>
+        </div>
+    </t>
+</template>
+
+<template id="report_id_card_land">
+    <t t-call="my_employee_job_card.report_id_card"/>
+</template>
+
+<template id="report_id_card_port">
+    <t t-call="my_employee_job_card.report_id_card"/>
+</template>
+
+<template id="report_style">
+    <style>
+        .idr-title { border-bottom:3px solid #14365c; padding-bottom:6px; margin-bottom:12px; }
+        .idr-title h2 { margin:0; color:#14365c; font-weight:bold; }
+        .idr-sum { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:6px 0; margin-bottom:14px; }
+        .idr-sum td { border:1px solid #d5dbe3; border-top:4px solid #14365c; text-align:center; padding:6px; font-size:11px; }
+        .idr-sum b { display:block; font-size:20px; }
+        .idr-table { width:100%; border-collapse:collapse; font-size:11px; }
+        .idr-table th { background:#14365c; color:#fff; text-align:left; padding:6px; }
+        .idr-table td { border-bottom:1px solid #d5dbe3; padding:5px 6px; vertical-align:middle; }
+        .idr-table tr:nth-child(even) td { background:#f3f5f8; }
+        .idr-table thead { display:table-header-group; }
+        .idr-table tr { page-break-inside:avoid; }
+        .idr-pill { display:inline-block; padding:1px 7px; border-radius:8px; color:#fff; white-space:nowrap; background:#6b7785; }
+        .idr-valid, .idr-in { background:#17663a; }
+        .idr-out { background:#14365c; }
+        .idr-expiring, .idr-repeat { background:#a86b00; }
+        .idr-expired, .idr-unknown, .idr-error { background:#a12622; }
+    </style>
+</template>
+
+<template id="report_register">
+    <t t-call="web.html_container">
+        <t t-call="web.internal_layout">
+            <t t-call="my_employee_job_card.report_style"/>
+            <div class="page">
+                <div class="idr-title"><h2>ID Card Register</h2></div>
+                <table class="idr-sum"><tr><td><b t-out="len(employees)"/>Total</td><td><b t-out="len(employees.filtered(lambda r: r.id_card_state in ('valid',)))"/>Valid</td><td><b t-out="len(employees.filtered(lambda r: r.id_card_state in ('expiring',)))"/>Expiring soon</td><td><b t-out="len(employees.filtered(lambda r: r.id_card_state in ('expired',)))"/>Expired</td><td><b t-out="len(employees.filtered(lambda r: r.id_card_state in ('none',)))"/>Not issued</td></tr></table>
+                <table class="idr-table">
+                    <thead><tr><th>#</th><th>Card No.</th><th>Employee</th><th>Department</th><th>Job</th><th>Design</th><th>Issued</th><th>Valid Until</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="employees" t-as="e">
+                            <td t-out="e_index + 1"/>
+                            <td t-out="e.id_card_number or '-'"/>
+                            <td><b t-out="e.name"/></td>
+                            <td t-out="e.department_id.name or '-'"/>
+                            <td t-out="e.job_title or '-'"/>
+                            <td t-out="e._id_card_design().name or '-'"/>
+                            <td><span t-field="e.id_card_issue_date"/></td>
+                            <td><span t-field="e.id_card_expiry_date"/></td>
+                            <td><span t-attf-class="idr-pill idr-#{e.id_card_state}" t-field="e.id_card_state"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </t>
+</template>
+
+<template id="report_scans">
+    <t t-call="web.html_container">
+        <t t-call="web.internal_layout">
+            <t t-call="my_employee_job_card.report_style"/>
+            <div class="page">
+                <div class="idr-title"><h2>ID Card Scan Report</h2><div>From <t t-out="date_from or '-'"/> to <t t-out="date_to or '-'"/></div></div>
+                <table class="idr-sum"><tr><td><b t-out="len(scans)"/>Total</td><td><b t-out="len(scans.filtered(lambda r: r.result in ('in',)))"/>Checked in</td><td><b t-out="len(scans.filtered(lambda r: r.result in ('out',)))"/>Checked out</td><td><b t-out="len(scans.filtered(lambda r: r.result in ('repeat',)))"/>Repeat</td><td><b t-out="len(scans.filtered(lambda r: r.result in ('expired', 'unknown', 'error')))"/>Problems</td></tr></table>
+                <table class="idr-table">
+                    <thead><tr><th>#</th><th>Date and Time</th><th>Employee</th><th>Department</th><th>Code</th><th>Result</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="scans" t-as="s">
+                            <td t-out="s_index + 1"/>
+                            <td><span t-field="s.scan_time"/></td>
+                            <td><b t-out="s.employee_id.name or '-'"/></td>
+                            <td t-out="s.department_id.name or '-'"/>
+                            <td t-out="s.code"/>
+                            <td><span t-attf-class="idr-pill idr-#{s.result}" t-field="s.result"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </t>
+</template>
+</odoo>

@@ -1,0 +1,66 @@
+<odoo>
+<template id="studio_page">&lt;!DOCTYPE html&gt;
+    <html>
+        <head>
+            <meta charset="utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <title>Card Studio</title>
+            <style>
+                body { margin:0; font-family:Verdana, sans-serif; background:#e9edf2; color:#1d2430; }
+                .bar { background:#14365c; color:#fff; padding:10px 16px; display:flex; gap:10px; align-items:center; }
+                .bar b { flex:1; }
+                .wrap { display:flex; flex-wrap:wrap; gap:20px; padding:20px; }
+                .stage { flex:1; min-width:340px; min-height:860px; }
+                .stage .id-card { zoom:2.5; background-clip:padding-box; }
+                .panel { width:260px; background:#fff; padding:14px; border-radius:8px; align-self:flex-start; }
+                .panel label { display:flex; justify-content:space-between; margin:8px 0; font-size:13px; }
+                .panel input[type=number] { width:70px; }
+                [data-key] { cursor:move; touch-action:none; user-select:none; }
+                [data-key].sel { outline:1px dashed #e5484d; }
+            </style>
+        </head>
+        <body t-att-data-id="design.id">
+            <div class="bar">
+                <b t-out="design.name"/>
+                <a t-attf-href="/odoo/action-my_employee_job_card.action_id_card_template/#{design.id}" style="color:#fff">Back</a>
+                <button id="copy">Copy design</button>
+                <button id="blank">New blank design</button>
+                <button id="reset">Reset layout</button>
+                <button id="save">Save</button>
+            </div>
+            <div class="wrap">
+                <div class="stage"><p>Front</p><t t-out="card"/><t t-if="back"><p>Back</p><t t-out="back"/></t></div>
+                <div class="panel">
+                    <b>Card colours</b>
+                    <label t-foreach="colors" t-as="c"><t t-out="c[1]"/><input type="color" t-att-data-color="c[0]" t-att-value="c[2]"/></label>
+                    <hr/>
+                    <b>Selected field</b>
+                    <p id="hint">Drag a field on the card. Arrow keys nudge it.</p>
+                    <div id="props" style="display:none">
+                        <label>Text colour <input type="color" id="p-color"/></label>
+                        <label>Text size <input type="number" id="p-size"/></label>
+                        <label>Width <input type="number" id="p-w"/></label>
+                        <label>Height <input type="number" id="p-h"/></label>
+                        <label>Hide <input type="checkbox" id="p-hidden"/></label>
+                    </div>
+                    <hr/>
+                    <b>My own items</b>
+                    <label>Side <select id="side"><option value="front">Front</option><option value="back">Back</option></select></label>
+                    <input id="text" placeholder="Your text" maxlength="200" style="width:100%"/>
+                    <p><button id="add-text">Add text</button> <button id="add-shape">Add colour box</button></p>
+                    <p><button id="delete">Delete selected own item</button></p>
+                    <label>Background picture <input type="file" id="bg" accept="image/png,image/jpeg" style="width:120px"/></label>
+                    <button id="bg-clear">Remove picture</button>
+                    <hr/>
+                    <b>Add a field</b>
+                    <select id="add" style="width:100%">
+                        <option value="">Choose…</option>
+                        <option t-foreach="choices" t-as="f" t-att-value="f[0]" t-out="f[1]"/>
+                    </select>
+                </div>
+            </div>
+            <script src="/my_employee_job_card/static/studio.js"/>
+        </body>
+    </html>
+</template>
+</odoo>
